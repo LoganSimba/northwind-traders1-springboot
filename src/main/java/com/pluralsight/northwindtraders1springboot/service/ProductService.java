@@ -60,4 +60,10 @@ public class ProductService {
                 .collect(Collectors.toList());
     }
 
+
+    //logic for search by category
+    public List<Product> searchByCategory(Long category) {
+        return productRepository.findByCategoryId(category);//call the method in repository interface that handle the query
+    }
+
 }

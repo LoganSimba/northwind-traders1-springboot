@@ -14,21 +14,22 @@ public class ProductController {
 
     private ProductService productService;
 
-    public ProductController(ProductService productService){
+    public ProductController(ProductService productService) {
         this.productService = productService;
     }
 
 
     @GetMapping
-    public ResponseEntity<List<Product>> getAllProduct(){
-        return  ResponseEntity.ok(productService.getAllProducts());
+    public ResponseEntity<List<Product>> getAllProduct() {
+        return ResponseEntity.ok(productService.getAllProducts());
     }
 
 
     @PostMapping
-    public Product creatProduct(Product product){
+    public Product creatProduct(Product product) {
         return productService.createProduct(product);
     }
+
     //get by Id
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProductById(@PathVariable Long id) {
@@ -45,12 +46,14 @@ public class ProductController {
         Product updated = productService.updateProduct(id, product);
         return ResponseEntity.ok(updated);
     }
+
     //added a path to delete the product by id as parameter
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCandidate(@PathVariable Long id) {
         productService.deleteProduct(id);//direct the logic to the method in service that deletes a product by id
         return ResponseEntity.noContent().build();
     }
+
     //method to search by name
     @GetMapping("/search/name/{name}")
     public ResponseEntity<List<Product>> searchByName(@PathVariable String name) {
@@ -59,7 +62,10 @@ public class ProductController {
         List<Product> candidates = productService.searchByName(name);
         return ResponseEntity.ok(candidates);
     }
-
-
+    //added the path and called the method in service which handles the logic
+    @GetMapping("/category/{categoryId}")
+    public List<Product> searchByCategory(@PathVariable Long categoryId) {
+        return productService.searchByCategory(categoryId);
+    }
 
 }
