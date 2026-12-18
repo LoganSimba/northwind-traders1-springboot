@@ -37,4 +37,13 @@ public class ProductController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    //added the update product controller
+    @PutMapping("/{id}")
+    public ResponseEntity<Product> updateProduct(
+            @PathVariable Long id,
+            @RequestBody Product product) {//call the logic inside service and pass it the id and body, it will compute
+        Product updated = productService.updateProduct(id, product);
+        return ResponseEntity.ok(updated);
+    }
+
 }
