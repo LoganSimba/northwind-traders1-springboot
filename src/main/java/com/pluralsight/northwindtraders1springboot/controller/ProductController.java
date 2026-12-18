@@ -51,5 +51,15 @@ public class ProductController {
         productService.deleteProduct(id);//direct the logic to the method in service that deletes a product by id
         return ResponseEntity.noContent().build();
     }
+    //method to search by name
+    @GetMapping("/search/name/{name}")
+    public ResponseEntity<List<Product>> searchByName(@PathVariable String name) {
+        // call the service and return the result
+
+        List<Product> candidates = productService.searchByName(name);
+        return ResponseEntity.ok(candidates);
+    }
+
+
 
 }
