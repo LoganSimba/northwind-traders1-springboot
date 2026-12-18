@@ -45,5 +45,11 @@ public class ProductController {
         Product updated = productService.updateProduct(id, product);
         return ResponseEntity.ok(updated);
     }
+    //added a path to delete the product by id as parameter
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCandidate(@PathVariable Long id) {
+        productService.deleteProduct(id);//direct the logic to the method in service that deletes a product by id
+        return ResponseEntity.noContent().build();
+    }
 
 }
