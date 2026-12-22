@@ -63,7 +63,7 @@ public class ProductService {
 
     //logic for search by category
     public List<Product> searchByCategory(Long category) {
-        return productRepository.findByCategoryId(category);//call the method in repository interface that handle the query
+        return productRepository.findByCategory(category);//call the method in repository interface that handle the query
     }
 
 }
